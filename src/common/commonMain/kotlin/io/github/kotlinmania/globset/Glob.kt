@@ -1,6 +1,7 @@
 // port-lint: source glob.rs
 package io.github.kotlinmania.globset
 
+import io.github.kotlinmania.regexsyntax.escapeInto
 import io.github.kotlinmania.serde.SerdeResult
 import io.github.kotlinmania.serdecore.de.Deserialize
 import io.github.kotlinmania.serdecore.de.Deserializer
@@ -716,49 +717,17 @@ internal sealed class Token {
     }
 }
 
-private val REGEX_META_CHARS =
-    setOf(
-        '\\',
-        '.',
-        '+',
-        '*',
-        '?',
-        '(',
-        ')',
-        '|',
-        '[',
-        ']',
-        '{',
-        '}',
-        '^',
-        '$',
-        '#',
-        '&',
-        '-',
-        '~',
-    )
-
 private fun charToEscapedLiteral(c: Char): String {
-    if (c in REGEX_META_CHARS) {
-        return "\\$c"
-    }
-    if (c.code <= 0x7F) {
-        return c.toString()
-    }
     val bytes = c.toString().encodeToByteArray()
     return bytesToEscapedLiteral(bytes)
 }
 
 private fun bytesToEscapedLiteral(bs: ByteArray): String {
-    val sb = StringBuilder(bs.size * 4)
+    val sb = StringBuilder(bs.size)
     for (b in bs) {
         val u = b.toInt() and 0xFF
         if (u <= 0x7F) {
-            val ch = u.toChar()
-            if (ch in REGEX_META_CHARS) {
-                sb.append('\\')
-            }
-            sb.append(ch)
+            escapeInto(u.toChar().toString(), sb)
         } else {
             val hex = u.toString(16)
             sb.append("\\x")

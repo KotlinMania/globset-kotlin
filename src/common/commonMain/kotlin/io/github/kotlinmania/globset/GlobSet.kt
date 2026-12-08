@@ -472,7 +472,11 @@ internal fun newRegex(pat: String): Regex {
         options = setOf(RegexOption.IGNORE_CASE)
     }
     cleaned = sanitizeRegexForJs(cleaned)
-    return Regex(cleaned, options)
+    return try {
+        Regex(cleaned, options)
+    } catch (err: Throwable) {
+        throw Error(pat, ErrorKind.Regex(err.message ?: err.toString()))
+    }
 }
 
 private fun sanitizeRegexForJs(pattern: String): String {
@@ -497,6 +501,10 @@ private fun sanitizeRegexForJs(pattern: String): String {
             inClass = true
         } else if (c == ']') {
             inClass = false
+        } else if (!inClass && c == '.') {
+            sb.append("[\\s\\S]")
+            i++
+            continue
         }
         sb.append(c)
         i++

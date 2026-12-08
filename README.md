@@ -22,7 +22,7 @@ Add the dependency to your `build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    implementation("io.github.kotlinmania:globset-kotlin:0.1.4")
+    implementation("io.github.kotlinmania:globset-kotlin:0.1.5")
 }
 ```
 
@@ -30,7 +30,7 @@ Or in your `build.gradle`:
 
 ```groovy
 dependencies {
-    implementation 'io.github.kotlinmania:globset-kotlin:0.1.4'
+    implementation 'io.github.kotlinmania:globset-kotlin:0.1.5'
 }
 ```
 
@@ -106,15 +106,15 @@ globset-kotlin is a **Kotlin Multiplatform** library supporting:
 
 - **JVM** (Java 21+)
 - **Android** (API 24+)
-- **iOS** (arm64, x64, simulatorArm64)
+- **iOS** (arm64, simulatorArm64)
 - **macOS** (arm64)
 - **tvOS** (arm64, simulatorArm64)
-- **watchOS** (arm32, arm64, deviceArm64, simulatorArm64)
+- **watchOS** (deviceArm64, simulatorArm64)
 - **Linux** (x64, arm64)
 - **Windows** (mingw-x64)
 - **JavaScript** (browser & Node.js)
 - **WebAssembly** (wasm-js, wasm-wasi)
-- **Android Native** (arm32, arm64, x86, x64)
+- **Android Native** (arm64, x64)
 
 ## Building from Source
 

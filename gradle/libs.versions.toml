@@ -13,7 +13,8 @@ kotlinxBenchmark = "0.5.0"
 androidxTestRunner = "1.7.0"
 serde = "0.1.12"
 serdeTest = "0.1.2"
-rustLang = "0.3.2"
+regexSyntax = "0.1.3"
+rustLang = "0.3.5"
 
 [plugins]
 android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "androidKmp" }
@@ -36,16 +37,16 @@ kotlinx-benchmark-runtime = { module = "org.jetbrains.kotlinx:kotlinx-benchmark-
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidxTestRunner" }
 serde-kotlin = { module = "io.github.kotlinmania:serde-kotlin", version.ref = "serde" }
 serde-test-kotlin = { module = "io.github.kotlinmania:serde-test-kotlin", version.ref = "serdeTest" }
+regex-syntax-kotlin = { module = "io.github.kotlinmania:regex-syntax-kotlin", version.ref = "regexSyntax" }
 rust-lang-kotlin = { module = "io.github.kotlinmania:rust-lang-kotlin", version.ref = "rustLang" }
 
 [bundles]
-globset-commonMain = []
+globset-commonMain = [
+  "regex-syntax-kotlin",
+]
 globset-commonMainApi = [
   "serde-kotlin",
 ]
 globset-commonTest = [
   "serde-test-kotlin",
-]
-rust-lang-commonMain = [
-  "rust-lang-kotlin",
 ]

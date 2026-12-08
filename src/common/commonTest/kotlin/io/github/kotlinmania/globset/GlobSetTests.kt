@@ -2,6 +2,7 @@ package io.github.kotlinmania.globset
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -80,5 +81,28 @@ class GlobSetTests {
             "GlobSetBuilder { pats: [Glob(\"*foo*\"), Glob(\"*bar*\"), Glob(\"*quux*\")] }",
             builder.toString(),
         )
+    }
+
+    @Test
+    fun dotMatchesNewline() {
+        assertTrue(Glob.new("a*b").compileMatcher().isMatch("a\nb"))
+        assertTrue(Glob.new("a?b").compileMatcher().isMatch("a\nb"))
+        assertTrue(Glob.new("a**b").compileMatcher().isMatch("a\nb"))
+        assertFalse(Glob.new("a.b").compileMatcher().isMatch("a\nb"))
+        assertTrue(Glob.new("a.b").compileMatcher().isMatch("a.b"))
+
+        val set = GlobSet.new(listOf(Glob.new("a*b"), Glob.new("x?z")))
+        assertEquals(listOf(0), set.matches("a\nb"))
+        assertEquals(listOf(1), set.matches("x\nz"))
+    }
+
+    @Test
+    fun newRegexWrapsInvalidPatternInGlobsetError() {
+        val caught =
+            assertFailsWith<Error> {
+                newRegex("(?-u)[unclosed")
+            }
+        assertEquals("(?-u)[unclosed", caught.glob())
+        assertTrue(caught.kind() is ErrorKind.Regex)
     }
 }
